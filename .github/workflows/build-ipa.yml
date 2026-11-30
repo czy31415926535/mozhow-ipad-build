@@ -36,7 +36,7 @@ jobs:
           unzip -p "$ipa" Payload/Mozhou.app/Mozhou > "$check/Mozhou"
           test "$(plutil -extract CFBundleExecutable raw -o - "$check/Info.plist")" = Mozhou
           test "$(plutil -extract CFBundleIdentifier raw -o - "$check/Info.plist")" = study.mozhou.ipad
-          lipo -verify_arch arm64 "$check/Mozhou"
+          lipo -archs "$check/Mozhou" | tr ' ' '\n' | grep -Fx arm64
           cd "$RUNNER_TEMP"
           shasum -a 256 Mozhou-unsigned.ipa > Mozhou-unsigned.sha256
 
