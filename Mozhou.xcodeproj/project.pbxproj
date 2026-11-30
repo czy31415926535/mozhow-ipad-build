@@ -1,0 +1,28 @@
+// !$*UTF8*$!
+{
+ archiveVersion = 1;
+ classes = {};
+ objectVersion = 56;
+ objects = {
+  AB0000000000000000000001 = {isa = PBXBuildFile; fileRef = AB0000000000000000000003; };
+  AB0000000000000000000002 = {isa = PBXBuildFile; fileRef = AB0000000000000000000004; };
+  AB0000000000000000000003 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Mozhou.swift; sourceTree = "<group>"; };
+  AB0000000000000000000004 = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+  AB0000000000000000000005 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Mozhou.app; sourceTree = BUILT_PRODUCTS_DIR; };
+  AB0000000000000000000006 = {isa = PBXGroup; children = (AB0000000000000000000007, AB0000000000000000000008); sourceTree = "<group>"; };
+  AB0000000000000000000007 = {isa = PBXGroup; children = (AB0000000000000000000003, AB0000000000000000000004); path = Mozhou; sourceTree = "<group>"; };
+  AB0000000000000000000008 = {isa = PBXGroup; children = (AB0000000000000000000005); name = Products; sourceTree = "<group>"; };
+  AB0000000000000000000009 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (AB0000000000000000000001); runOnlyForDeploymentPostprocessing = 0; };
+  AB000000000000000000000A = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+  AB000000000000000000000B = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (AB0000000000000000000002); runOnlyForDeploymentPostprocessing = 0; };
+  AB000000000000000000000C = {isa = PBXNativeTarget; buildConfigurationList = AB0000000000000000000011; buildPhases = (AB0000000000000000000009, AB000000000000000000000A, AB000000000000000000000B); buildRules = (); dependencies = (); name = Mozhou; productName = Mozhou; productReference = AB0000000000000000000005; productType = "com.apple.product-type.application"; };
+  AB000000000000000000000D = {isa = PBXProject; attributes = {LastSwiftUpdateCheck = 1600; LastUpgradeCheck = 1600; TargetAttributes = {AB000000000000000000000C = {CreatedOnToolsVersion = 16.0; }; }; }; buildConfigurationList = AB0000000000000000000010; compatibilityVersion = "Xcode 14.0"; developmentRegion = zh-Hans; hasScannedForEncodings = 0; knownRegions = ("zh-Hans", en, Base); mainGroup = AB0000000000000000000006; productRefGroup = AB0000000000000000000008; projectDirPath = ""; projectRoot = ""; targets = (AB000000000000000000000C); };
+  AB0000000000000000000010 = {isa = XCConfigurationList; buildConfigurations = (AB0000000000000000000012, AB0000000000000000000013); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+  AB0000000000000000000011 = {isa = XCConfigurationList; buildConfigurations = (AB0000000000000000000014, AB0000000000000000000015); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+  AB0000000000000000000012 = {isa = XCBuildConfiguration; buildSettings = {IPHONEOS_DEPLOYMENT_TARGET = 16.0; SDKROOT = iphoneos; SWIFT_VERSION = 5.0; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; }; name = Debug; };
+  AB0000000000000000000013 = {isa = XCBuildConfiguration; buildSettings = {IPHONEOS_DEPLOYMENT_TARGET = 16.0; SDKROOT = iphoneos; SWIFT_VERSION = 5.0; SWIFT_OPTIMIZATION_LEVEL = "-O"; }; name = Release; };
+  AB0000000000000000000014 = {isa = XCBuildConfiguration; buildSettings = {ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_CFBundleDisplayName = "墨舟"; INFOPLIST_KEY_UILaunchScreen_Generation = YES; "INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad" = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"; MARKETING_VERSION = 0.1.0; PRODUCT_BUNDLE_IDENTIFIER = study.mozhou.ipad; PRODUCT_NAME = Mozhou; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; TARGETED_DEVICE_FAMILY = 2; }; name = Debug; };
+  AB0000000000000000000015 = {isa = XCBuildConfiguration; buildSettings = {ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_CFBundleDisplayName = "墨舟"; INFOPLIST_KEY_UILaunchScreen_Generation = YES; "INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad" = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"; MARKETING_VERSION = 0.1.0; PRODUCT_BUNDLE_IDENTIFIER = study.mozhou.ipad; PRODUCT_NAME = Mozhou; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; TARGETED_DEVICE_FAMILY = 2; }; name = Release; };
+ };
+ rootObject = AB000000000000000000000D;
+}

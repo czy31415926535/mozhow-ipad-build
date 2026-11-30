@@ -1,0 +1,51 @@
+name: Build Mozhou iPad IPA
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ipad:
+    if: ${{ github.event.repository.private == true }}
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - name: Checkout native project
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Check compiler version
+        run: xcodebuild -version
+
+      - name: Build an unsigned IPA for iPad
+        shell: bash
+        run: bash build-ipa.sh "$RUNNER_TEMP/Mozhou-unsigned.ipa"
+
+      - name: Verify app package and create SHA-256
+        shell: bash
+        run: |
+          set -euo pipefail
+          ipa="$RUNNER_TEMP/Mozhou-unsigned.ipa"
+          unzip -t "$ipa"
+          check="$(mktemp -d "$RUNNER_TEMP/mozhow-check.XXXXXX")"
+          trap 'rm -f "$check/Info.plist" "$check/Mozhou"; rmdir "$check"' EXIT
+          unzip -p "$ipa" Payload/Mozhou.app/Info.plist > "$check/Info.plist"
+          unzip -p "$ipa" Payload/Mozhou.app/Mozhou > "$check/Mozhou"
+          test "$(plutil -extract CFBundleExecutable raw -o - "$check/Info.plist")" = Mozhou
+          test "$(plutil -extract CFBundleIdentifier raw -o - "$check/Info.plist")" = study.mozhou.ipad
+          lipo -verify_arch arm64 "$check/Mozhou"
+          cd "$RUNNER_TEMP"
+          shasum -a 256 Mozhou-unsigned.ipa > Mozhou-unsigned.sha256
+
+      - name: Publish build artifact to the private run
+        uses: actions/upload-artifact@v7
+        with:
+          name: Mozhou-iPad-unsigned
+          path: |
+            ${{ runner.temp }}/Mozhou-unsigned.ipa
+            ${{ runner.temp }}/Mozhou-unsigned.sha256
+          if-no-files-found: error
+          retention-days: 7
